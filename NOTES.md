@@ -118,3 +118,14 @@ data.
 
 The initial test suite has **64% total coverage**. `gradebook.py` has the
 lowest coverage at **41%**.
+
+## Lab 05 - Task 2: Assessment weight rule TDD
+
+- Cycle 1 failure: `ModuleNotFoundError: No module named 'rules'`. The
+  empty-weights test passed after adding the initial no-op function.
+- Cycle 2 failure: `Failed: DID NOT RAISE ValidationError`. The test passed
+  after rejecting totals above 100.
+- Cycle 3: `[60] + 40` passed on the first run; it did not fail first.
+- Cycle 4 failure: `errors.ValidationError: total assessment weight must not
+  exceed 100`. The decimal total was rejected because of float rounding; it
+  passed after allowing a `1e-9` tolerance.
