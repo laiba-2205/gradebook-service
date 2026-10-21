@@ -129,3 +129,12 @@ lowest coverage at **41%**.
 - Cycle 4 failure: `errors.ValidationError: total assessment weight must not
   exceed 100`. The decimal total was rejected because of float rounding; it
   passed after allowing a `1e-9` tolerance.
+
+## Lab 05 - Task 5: Coverage is not quality
+
+The full suite now has **69% total coverage**, up from 64%; the single weak
+test exercised almost every line in `pct()`. Coverage showed which lines ran,
+but it could not show that the test checked the result: the weak test still
+passed when division in `pct()` was changed to multiplication.
+
+The `main()` function in `gradebook.py` has no test.
