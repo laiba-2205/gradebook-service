@@ -144,3 +144,10 @@ The `main()` function in `gradebook.py` has no test.
 The exact upper-score boundary test, `test_add_mark_score_boundaries_are_accepted[maximum]`,
 failed when the score comparison was temporarily changed from `>` to `>=`.
 The comparison was restored, and the full suite passed.
+
+## Lab 05 - Task 7: Hypothesis property test
+
+Hypothesis found `scores=[1, 20]`: `pct("S1")` returned `10.5`, exceeding the
+assessment's 10% weight. Duplicate marks for one assessment are all counted,
+so recording more than one mark can push the percentage above that assessment's weight.
+The test is marked strict xfail until Task 8 fixes duplicate-mark handling.
