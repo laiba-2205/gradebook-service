@@ -138,3 +138,9 @@ but it could not show that the test checked the result: the weak test still
 passed when division in `pct()` was changed to multiplication.
 
 The `main()` function in `gradebook.py` has no test.
+
+## Lab 05 - Task 6: Boundary tests
+
+The exact upper-score boundary test, `test_add_mark_score_boundaries_are_accepted[maximum]`,
+failed when the score comparison was temporarily changed from `>` to `>=`.
+The comparison was restored, and the full suite passed.
