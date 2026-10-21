@@ -113,3 +113,8 @@ project's gradebook data.
 No request crashed the server. These outcomes show that malformed values and
 unknown resources are now rejected before they can corrupt stored gradebook
 data.
+
+## Lab 05 - Task 1: Coverage baseline
+
+The initial test suite has **64% total coverage**. `gradebook.py` has the
+lowest coverage at **41%**.
