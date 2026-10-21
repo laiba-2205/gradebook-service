@@ -36,6 +36,21 @@ def test_add_mark_calls_save(state):
 	save.assert_called_once_with()
 
 
+def test_add_mark_replaces_existing_mark_for_same_assessment(state):
+	save = Mock()
+	add_mark(state, Mark("S1", "A1", 5.0), fixed_clock, save)
+	add_mark(state, Mark("S1", "A1", 18.0), fixed_clock, save)
+
+	assert state["marks"] == [
+		{
+			"student": "S1",
+			"assessment": "A1",
+			"score": 18.0,
+			"at": "2026-10-12 09:00:00",
+		}
+	]
+
+
 @pytest.mark.parametrize(
 	("mark", "expected_error"),
 	[
@@ -52,4 +67,3 @@ def test_add_mark_rejects_invalid_mark(state, mark, expected_error):
 
 	assert state["marks"] == []
 	save.assert_not_called()
-

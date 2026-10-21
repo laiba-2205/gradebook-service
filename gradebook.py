@@ -130,6 +130,14 @@ def add_mark(
         "score": mark.score,
         "at": now(),
     }
+    state["marks"] = [
+        existing
+        for existing in state["marks"]
+        if not (
+            existing["student"] == mark.student
+            and existing["assessment"] == mark.assessment
+        )
+    ]
     state["marks"].append(mark_record)
     save()
 

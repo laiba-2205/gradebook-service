@@ -150,4 +150,12 @@ The comparison was restored, and the full suite passed.
 Hypothesis found `scores=[1, 20]`: `pct("S1")` returned `10.5`, exceeding the
 assessment's 10% weight. Duplicate marks for one assessment are all counted,
 so recording more than one mark can push the percentage above that assessment's weight.
-The test is marked strict xfail until Task 8 fixes duplicate-mark handling.
+Task 8 fixes this by replacing an existing mark for the same student and
+assessment.
+
+## Lab 05 - Task 8: Duplicate mark fix and final checks
+
+The final full suite has **72% total coverage**. The duplicate-mark regression
+test confirms that recording scores 5 and then 18 for the same student and
+assessment leaves one mark with score 18. The Hypothesis property test now
+passes without an xfail marker.

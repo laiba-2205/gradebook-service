@@ -1,6 +1,5 @@
 from unittest.mock import patch
 
-import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
@@ -9,7 +8,6 @@ from gradebook import add_mark
 from models import Mark
 
 
-@pytest.mark.xfail(strict=True, reason="duplicate marks are all counted")
 @given(scores=st.lists(st.integers(min_value=0, max_value=20), min_size=1, max_size=5))
 def test_percentage_does_not_exceed_assessment_weight(scores: list[int]) -> None:
     state = {
