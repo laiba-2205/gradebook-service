@@ -7,7 +7,8 @@ from collections.abc import Callable
 from typing import TypedDict
 
 from errors import ConflictError, GradebookError, NotFoundError, ValidationError
-from models import Mark, parse_assessment, parse_mark, parse_student
+from models import Assessment, Mark, parse_assessment, parse_mark, parse_student
+from rules import ensure_weight_fits
 
 DATA = "gradebook.json"
 
@@ -83,6 +84,29 @@ def pct(sid: str) -> str:
     if total == 0:
         return "0"
     return str(round(got, 2))
+
+
+def add_assessment(
+    state: GradebookState,
+    assessment: Assessment,
+    save: Callable[[], None],
+) -> None:
+    if assessment.id in state["assessments"]:
+        raise ConflictError("assessment already exists")
+
+    existing_weights = (
+        _stored_number(item["weight"]) for item in state["assessments"].values()
+    )
+    ensure_weight_fits(existing_weights, assessment.weight)
+
+    assessment_record: AssessmentRecord = {
+        "id": assessment.id,
+        "title": assessment.title,
+        "weight": assessment.weight,
+        "total": assessment.total,
+    }
+    state["assessments"][assessment.id] = assessment_record
+    save()
 
 
 def add_mark(
@@ -204,17 +228,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
         if self.path == "/assessments":
             assessment = parse_assessment(payload)
-            if assessment.id in STATE["assessments"]:
-                raise ConflictError("assessment already exists")
-            new_assessment_record: AssessmentRecord = {
-                "id": assessment.id,
-                "title": assessment.title,
-                "weight": payload["weight"],
-                "total": payload["total"],
-            }
-            STATE["assessments"][assessment.id] = new_assessment_record
-            save()
-            return 200, new_assessment_record
+            add_assessment(STATE, assessment, save)
+            return 200, STATE["assessments"][assessment.id]
 
         mark = parse_mark(payload)
         add_mark(STATE, mark, now, save)
