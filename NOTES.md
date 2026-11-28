@@ -171,3 +171,11 @@ passes without an xfail marker.
 | Zero assessment total caused division by zero | Assessment totals were not validated | Require a positive assessment total |
 | Unknown assessment mark was accepted | `add_mark()` did not validate the assessment | Raise `NotFoundError` |
 | Query strings and trailing slashes broke routes | `_get()` used the raw path | Normalize or check the route safely |
+
+## lab-06 - task 03
+
+### Bug A: Trailing slash and query string routes
+
+The first bad commit was `89ba3ce` (`Add centralized HTTP error handling`).
+The `check_trailing_slash.py` script exits with status 1 on the bug and 0
+when both `/students/S1/` and `/students/S1?format=json` return HTTP 200.
