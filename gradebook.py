@@ -68,6 +68,7 @@ def now() -> str:
 
 
 def pct(sid: str) -> str:
+    """Return the student's weighted percentage as a string."""
     total = 0.0
     got = 0.0
     for mark in STATE["marks"]:
