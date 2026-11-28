@@ -126,6 +126,7 @@ def add_mark(
     if mark.score > assessment.total:
         raise ValidationError("score must not exceed total")
 
+    # All checks come first, so a rejected mark leaves no trace.
     mark_record: MarkRecord = {
         "student": mark.student,
         "assessment": mark.assessment,
