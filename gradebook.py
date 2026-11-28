@@ -200,7 +200,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             path_parts = self.path.split("/")
             if len(path_parts) != 3 or not path_parts[2]:
                 raise NotFoundError("unknown route")
-            student_id = path_parts[2]
+            student_id = self.path.removeprefix("/students/")
             student = STATE["students"].get(student_id)
             if student is None:
                 raise NotFoundError("student not found")
