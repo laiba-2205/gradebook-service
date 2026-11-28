@@ -159,3 +159,15 @@ The final full suite has **72% total coverage**. The duplicate-mark regression
 test confirms that recording scores 5 and then 18 for the same student and
 assessment leaves one mark with score 18. The Hypothesis property test now
 passes without an xfail marker.
+
+## lab-06 -task 01
+## Bug Fixes
+
+| Bug | Cause | Fix |
+|---|---|---|
+| Unknown student returned HTTP 200 | No not-found check or incorrect route handling | Return a 404 response |
+| Invalid JSON body crashed the server | The payload was not validated as an object | Return HTTP 400 |
+| Invalid mark corrupted gradebook state | Mark values were not validated | Reject invalid marks before saving |
+| Zero assessment total caused division by zero | Assessment totals were not validated | Require a positive assessment total |
+| Unknown assessment mark was accepted | `add_mark()` did not validate the assessment | Raise `NotFoundError` |
+| Query strings and trailing slashes broke routes | `_get()` used the raw path | Normalize or check the route safely |
