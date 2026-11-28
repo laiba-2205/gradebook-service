@@ -11,6 +11,7 @@ from models import Assessment, Mark, parse_assessment, parse_mark, parse_student
 from rules import ensure_weight_fits
 
 DATA = "gradebook.json"
+DEFAULT_PORT = 8000
 
 
 class StudentRecord(TypedDict):
@@ -253,7 +254,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 
 def main(argv: list[str] = sys.argv) -> None:
-    port = 8000
+    port = DEFAULT_PORT
     if len(argv) > 1:
         try:
             port = int(argv[1])
