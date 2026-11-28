@@ -71,13 +71,13 @@ def now() -> str:
 def pct(sid: str) -> str:
     """Return the student's weighted percentage as a string."""
     total = 0.0
-    got = 0.0
+    earned = 0.0
     for mark in STATE["marks"]:
         if mark["student"] == sid:
             assessment = STATE["assessments"].get(mark["assessment"])
             if assessment is not None:
                 weight = _stored_number(assessment["weight"])
-                got += (
+                earned += (
                     _stored_number(mark["score"])
                     * weight
                     / _stored_number(assessment["total"])
@@ -85,7 +85,7 @@ def pct(sid: str) -> str:
                 total += weight
     if total == 0:
         return "0"
-    return str(round(got, 2))
+    return str(round(earned, 2))
 
 
 def add_assessment(
