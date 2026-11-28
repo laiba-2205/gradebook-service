@@ -172,7 +172,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         else:
             self._send(status, body)
 
-    def _read_payload(self) -> dict[str, object]:
+    def _read_json(self) -> dict[str, object]:
         content_length = self.headers.get("Content-Length")
         if content_length is None:
             raise ValidationError("Content-Length is required")
@@ -220,7 +220,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if self.path not in {"/students", "/assessments", "/marks"}:
             raise NotFoundError("unknown route")
 
-        payload = self._read_payload()
+        payload = self._read_json()
         if self.path == "/students":
             student = parse_student(payload)
             if student.id in STATE["students"]:
