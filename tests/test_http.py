@@ -32,3 +32,20 @@ def test_body_that_is_not_utf8_is_a_bad_request(base_url):
         urlopen(request)
 
     assert error.value.code == 400
+
+@pytest.mark.parametrize(
+    "path",
+    ["/students/S1", "/students/S1/", "/students/S1?format=json"],
+)
+def test_get_student_routes_accept_trailing_slash_and_query(
+    base_url, monkeypatch, path
+):
+    state = {
+        "students": {"S1": {"id": "S1", "name": "Ayesha", "joined": ""}},
+        "assessments": {},
+        "marks": [],
+    }
+    monkeypatch.setattr(gradebook, "STATE", state)
+
+    with urlopen(f"{base_url}{path}") as response:
+        assert response.status == 200

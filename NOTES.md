@@ -183,3 +183,10 @@ when both `/students/S1/` and `/students/S1?format=json` return HTTP 200.
 ## Lab 06 - Task 5: Bug C
 
 UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 0: invalid start byte
+
+## Lab 06 - Task 6: Final checks
+
+The route fix normalizes the query string and trailing slash before student
+lookup. The HTTP regression test passes, the full pytest suite passes, Ruff
+reports no issues, and mypy reports no issues. The `bad.bin` file and
+root-level bisect script were removed or relocated.

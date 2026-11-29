@@ -7,9 +7,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-
 PORT = 8123
-GRADEBOOK = Path(__file__).resolve().with_name("gradebook.py")
+GRADEBOOK = Path(__file__).resolve().parent.parent / "gradebook.py"
 
 
 def request(method: str, path: str, payload: dict[str, object] | None = None) -> int:

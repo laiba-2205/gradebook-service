@@ -200,13 +200,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
         return payload
 
     def _get(self) -> tuple[int, object]:
-        if self.path == "/students":
+        route = self.path.split("?", 1)[0].rstrip("/")
+        if route == "/students":
             return 200, list(STATE["students"].values())
-        if self.path.startswith("/students/"):
-            path_parts = self.path.split("/")
-            if len(path_parts) != 3 or not path_parts[2]:
+        if route.startswith("/students/"):
+            student_id = route.removeprefix("/students/")
+            if not student_id or "/" in student_id:
                 raise NotFoundError("unknown route")
-            student_id = self.path.removeprefix("/students/")
             student = STATE["students"].get(student_id)
             if student is None:
                 raise NotFoundError("student not found")
