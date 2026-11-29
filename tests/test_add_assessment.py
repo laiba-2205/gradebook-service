@@ -42,3 +42,15 @@ def test_add_assessment_rejects_existing_id(state) -> None:
 
     assert state["assessments"]["A1"]["title"] == "Quiz 1"
     save.assert_not_called()
+
+
+def test_failed_save_leaves_no_trace(state) -> None:
+    def save() -> None:
+        raise OSError("disk full")
+
+    assessment = Assessment("A3", "Final", 10.0, 50.0)
+
+    with pytest.raises(OSError, match="disk full"):
+        add_assessment(state, assessment, save)
+
+    assert "A3" not in state["assessments"]

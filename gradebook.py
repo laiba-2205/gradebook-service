@@ -108,7 +108,11 @@ def add_assessment(
         "total": assessment.total,
     }
     state["assessments"][assessment.id] = assessment_record
-    save()
+    try:
+        save()
+    except Exception:
+        del state["assessments"][assessment.id]
+        raise
 
 
 def add_mark(
