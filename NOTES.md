@@ -179,3 +179,7 @@ passes without an xfail marker.
 The first bad commit was `89ba3ce` (`Add centralized HTTP error handling`).
 The `check_trailing_slash.py` script exits with status 1 on the bug and 0
 when both `/students/S1/` and `/students/S1?format=json` return HTTP 200.
+
+## Lab 06 - Task 5: Bug C
+
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 0: invalid start byte
