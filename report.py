@@ -46,7 +46,7 @@ def build_report(students: object, marks: object = None) -> str:
     if not isinstance(mark_records, list):
         mark_records = list(mark_records)
 
-    report_lines: list[str] = []
+    report = ""
     for student in student_list:
         if not isinstance(student, dict):
             continue
@@ -60,9 +60,15 @@ def build_report(students: object, marks: object = None) -> str:
             for mark in mark_records
             if isinstance(mark, dict) and mark.get("student") == student_id
         ]
-        score = weighted_score(student_marks)
+        total_score = weighted_score(student_marks)
+        score = total_score
+        average = total_score / len(student_marks) if student_marks else 0.0
         grade = letter_grade(score)
+        average_grade = letter_grade(average)
         name = student.get("name", "")
-        report_lines.append(f"{student_id} {name} {round(score, 1)} {grade}\n")
+        report += (
+            f"{student_id} {name} {round(score, 1)} {grade} "
+            f"average {round(average, 1)} {average_grade}\n"
+        )
 
-    return "".join(report_lines)
+    return report

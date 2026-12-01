@@ -37,8 +37,8 @@ def test_build_report_from_lists() -> None:
     ]
 
     assert build_report(students, marks) == (
-        "S1 Ayesha 18.0 F\n"
-        "S2 Bilal 5.0 F\n"
+        "S1 Ayesha 18.0 F average 18.0 F\n"
+        "S2 Bilal 5.0 F average 5.0 F\n"
     )
 
 
@@ -53,4 +53,14 @@ def test_build_report_accepts_gradebook_state() -> None:
         ],
     }
 
-    assert build_report(state) == "S1 Ayesha 70.0 B\n"
+    assert build_report(state) == "S1 Ayesha 70.0 B average 70.0 B\n"
+
+
+def test_build_report_calculates_total_and_average_grades() -> None:
+    students = [{"id": "S1", "name": "Ayesha"}]
+    marks = [
+        {"student": "S1", "assessment": "A1", "score": 90},
+        {"student": "S1", "assessment": "A2", "score": 80},
+    ]
+
+    assert build_report(students, marks) == "S1 Ayesha 170.0 A average 85.0 A\n"

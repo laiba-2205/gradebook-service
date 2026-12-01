@@ -195,8 +195,7 @@ root-level bisect script were removed or relocated.
 
 | Smell | Where | Refactoring |
 |---|---|---|
-| Unclear names | `build_report`: `student`, `score`, `grade`, `mark`, `total_score`, `average`, `average_grade`, and `report` values | Replace abbreviations and single-letter names with domain-specific names |
-| Long function | `build_report` currently combines input normalization, mark lookup, score calculation, grading, and output formatting | Extract `weighted_score()` and `letter_grade()` from `build_report()` |
-| Duplicate code | Letter-grade thresholds would be checked by two separate `if`/`elif` chains | Use one `letter_grade(score)` function in both report paths |
-| Magic numbers | Grade thresholds `85`, `70`, and `50` | Replace them with `GRADE_A`, `GRADE_B`, and `GRADE_C` constants |
-| Unclear responsibility | `weighted_score()` supports both raw numbers and mark dictionaries | Create a typed mark model or split input conversion from score summing |
+| Unclear names | Initial `build_report` draft: `r`, `t`, `g`, `m`, `sum_all`, `avg`, `ag`, and `text` | Rename to `student`, `score`, `grade`, `mark`, `total_score`, `average`, `average_grade`, and `report` |
+| Long function | `build_report` combines input normalization, mark lookup, score calculation, grading, and output formatting | Extract `weighted_score(marks)` and `letter_grade(score)` |
+| Duplicate code | The initial report calculated a grade for total score and average score with duplicate threshold chains | Use `letter_grade(score)` for both calculations |
+| Magic numbers | Grade thresholds `85`, `70`, and `50` | Use `GRADE_A`, `GRADE_B`, and `GRADE_C` constants |
