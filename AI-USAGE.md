@@ -1,18 +1,18 @@
 # What AI generated
 
-- Added `report.py` with `weighted_score()`, `letter_grade()`, and `build_report()`.
-- Added boundary and report tests in `tests/test_report.py`.
-- Documented code smells and refactorings in `NOTES.md`.
+- Added `report.py` with report, weighted-score, and letter-grade functions.
+- Added report and boundary tests in `tests/test_report.py`.
+- Added the report-refactoring smell table to `NOTES.md`.
 
 # What I checked
 
-- Ran the complete pytest suite.
-- Verified report output for lists of students and mark dictionaries.
-- Verified letter-grade boundaries for 85, 70, and 50.
-- Inspected the repository status and commit history.
+- Ran the full pytest suite; all 59 tests passed.
+- Ran `ruff check .` and `mypy report.py`; both passed.
+- Checked report output for students with marks and students with multiple marks.
+- Checked letter-grade boundaries at 85, 70, and 50.
 
 # What I rejected and why
 
-- Rejected adding invented data persistence behavior to `report.py`; reporting should not write or modify gradebook state.
-- Rejected silently changing report output when no data is present; the implementation returns an empty string.
-- Rejected using duplicate grade-threshold code by centralizing it in `letter_grade()`.
+- Rejected adding persistence behavior to report generation; reporting should not change stored gradebook state.
+- Rejected duplicate grade-threshold logic; one helper is used for both total and average grades.
+- Rejected returning a success-shaped report for malformed student data; records without valid IDs are skipped.
