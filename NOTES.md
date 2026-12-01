@@ -114,6 +114,15 @@ No request crashed the server. These outcomes show that malformed values and
 unknown resources are now rejected before they can corrupt stored gradebook
 data.
 
+## Lab 07 - Report Refactoring Notes
+
+| Smell | Where | Refactoring |
+|---|---|---|
+| Unclear names | Early `build_report` draft used `r`, `t`, `g`, `m`, `sum_all`, `avg`, `ag`, and `text` | Rename to `student`, `score`, `grade`, `mark`, `total_score`, `average`, `average_grade`, and `report` |
+| Long function | `build_report` handles input normalization, mark selection, grade calculation, and formatting | Extract `weighted_score(marks)` and `letter_grade(score)` |
+| Duplicate code | Grade thresholds were repeated for total and average score | Call the shared `letter_grade(score)` function at both sites |
+| Magic numbers | Grade cutoffs 85, 70, and 50 | Name them `GRADE_A`, `GRADE_B`, and `GRADE_C` |
+
 ## Lab 05 - Task 1: Coverage baseline
 
 The initial test suite has **64% total coverage**. `gradebook.py` has the
