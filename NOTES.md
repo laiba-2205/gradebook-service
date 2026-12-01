@@ -190,3 +190,13 @@ The route fix normalizes the query string and trailing slash before student
 lookup. The HTTP regression test passes, the full pytest suite passes, Ruff
 reports no issues, and mypy reports no issues. The `bad.bin` file and
 root-level bisect script were removed or relocated.
+
+## Lab 07 - Report Refactoring Notes
+
+| Smell | Where | Refactoring |
+|---|---|---|
+| Unclear names | `build_report`: `student`, `score`, `grade`, `mark`, `total_score`, `average`, `average_grade`, and `report` values | Replace abbreviations and single-letter names with domain-specific names |
+| Long function | `build_report` currently combines input normalization, mark lookup, score calculation, grading, and output formatting | Extract `weighted_score()` and `letter_grade()` from `build_report()` |
+| Duplicate code | Letter-grade thresholds would be checked by two separate `if`/`elif` chains | Use one `letter_grade(score)` function in both report paths |
+| Magic numbers | Grade thresholds `85`, `70`, and `50` | Replace them with `GRADE_A`, `GRADE_B`, and `GRADE_C` constants |
+| Unclear responsibility | `weighted_score()` supports both raw numbers and mark dictionaries | Create a typed mark model or split input conversion from score summing |
