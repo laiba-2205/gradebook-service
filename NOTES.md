@@ -208,3 +208,35 @@ root-level bisect script were removed or relocated.
 | Long function | `build_report` combines input normalization, mark lookup, score calculation, grading, and output formatting | Extract `weighted_score(marks)` and `letter_grade(score)` |
 | Duplicate code | The initial report calculated a grade for total score and average score with duplicate threshold chains | Use `letter_grade(score)` for both calculations |
 | Magic numbers | Grade thresholds `85`, `70`, and `50` | Use `GRADE_A`, `GRADE_B`, and `GRADE_C` constants |
+
+## Lab 08 - Characterisation Tests and Seams
+
+### Task 3: `pct()` callers
+
+The percentage function read `STATE["marks"]` and `STATE["assessments"]`
+implicitly. The following callers and tests depended on that global; each
+listed call site now supplies its state explicitly:
+
+| Caller | Hidden dependency | Change made |
+|---|---|---|
+| `gradebook.py`, student detail route (`Handler._get`) | `pct()` previously read module-level `STATE` | Calls `pct(STATE, student_id)` |
+| `gradebook.py`, `/report` route (`Handler._get`) | `pct()` previously read module-level `STATE` | Calls `pct(STATE, student_id)` |
+| `tests/test_pct.py`, percentage and unknown-assessment tests | The former `loaded` fixture patched `gradebook.STATE` | Uses the local `state` fixture and calls `pct(state, "S1")` |
+| `tests/test_properties.py`, percentage-weight property | Formerly patched `gradebook.STATE` before calling `pct()` | Passes the local state directly; removed `patch.object` |
+
+`report.py` is outside the Lab 08 task and was not changed.
+
+### Task 2 and Task 5: Observed behavior
+
+The GET `/report` characterization response was HTTP 200 and retained student
+insertion order: S2/Bilal had percentage `"7.5"`, followed by S1/Ayesha with
+percentage `"0"`. The formula and response shape remain unchanged after the
+seam change.
+
+### Separate behavior to consider later
+
+Duplicate marks for one student and assessment are currently counted more than
+once by `pct()`. This lab preserves that existing calculation; any policy
+decision or behavior change should be handled separately.
+
+Repository: https://github.com/laiba-2205/gradebook-service
