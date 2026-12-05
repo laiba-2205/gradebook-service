@@ -68,13 +68,13 @@ def now() -> str:
     return str(datetime.datetime.now())
 
 
-def pct(sid: str) -> str:
+def pct(state: GradebookState, sid: str) -> str:
     """Return the student's weighted percentage as a string."""
     total = 0.0
     earned = 0.0
-    for mark in STATE["marks"]:
+    for mark in state["marks"]:
         if mark["student"] == sid:
-            assessment = STATE["assessments"].get(mark["assessment"])
+            assessment = state["assessments"].get(mark["assessment"])
             if assessment is not None:
                 weight = _stored_number(assessment["weight"])
                 earned += (
@@ -211,13 +211,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if student is None:
                 raise NotFoundError("student not found")
             student_response = dict(student)
-            student_response["percentage"] = pct(student_id)
+            student_response["percentage"] = pct(STATE, student_id)
             return 200, student_response
         if self.path == "/assessments":
             return 200, list(STATE["assessments"].values())
         if self.path == "/report":
             report = [
-                {"id": student_id, "name": student["name"], "pct": pct(student_id)}
+                {
+                    "id": student_id,
+                    "name": student["name"],
+                    "pct": pct(STATE, student_id),
+                }
                 for student_id, student in STATE["students"].items()
             ]
             return 200, report

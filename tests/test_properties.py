@@ -1,5 +1,3 @@
-from unittest.mock import patch
-
 from hypothesis import given
 from hypothesis import strategies as st
 
@@ -20,5 +18,4 @@ def test_percentage_does_not_exceed_assessment_weight(scores: list[int]) -> None
     for score in scores:
         add_mark(state, Mark("S1", "A1", score), lambda: "now", lambda: None)
 
-    with patch.object(gradebook, "STATE", state):
-        assert float(gradebook.pct("S1")) <= 10
+    assert float(gradebook.pct(state, "S1")) <= 10

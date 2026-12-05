@@ -1,7 +1,5 @@
 import pytest
 
-import gradebook
-
 
 @pytest.fixture
 def state():
@@ -15,9 +13,3 @@ def state():
 		},
 		"marks": [],
 	}
-
-
-@pytest.fixture
-def loaded(monkeypatch, state):
-	monkeypatch.setattr(gradebook, "STATE", state)
-	return state
