@@ -1,6 +1,7 @@
 import csv
 import io
 import json
+from collections.abc import Callable
 
 
 def to_csv(rows: list[dict[str, object]]) -> str:
@@ -36,5 +37,17 @@ def render(rows: list[dict[str, object]], fmt: str) -> str:
     return formatter(rows)
 
 
-def export_report(rows: list[dict[str, object]], fmt: str = "csv") -> str:
-    return render(rows, fmt)
+def write_file(path: str, text: str) -> None:
+    with open(path, "w", encoding="utf-8", newline="") as report_file:
+        report_file.write(text)
+
+
+def export_report(
+    rows: list[dict[str, object]],
+    fmt: str = "csv",
+    path: str = "report.csv",
+    write: Callable[[str, str], None] = write_file,
+) -> str:
+    text = render(rows, fmt)
+    write(path, text)
+    return text

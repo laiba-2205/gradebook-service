@@ -36,3 +36,31 @@ def test_text_export() -> None:
         "S1 Ayesha 84.0\n"
         "S2 Bilal 75\n"
     )
+
+
+def test_export_report_passes_csv_text_to_writer() -> None:
+    writes: list[tuple[str, str]] = []
+
+    def fake_writer(path: str, text: str) -> None:
+        writes.append((path, text))
+
+    result = export_report(ROWS, "csv", "report.csv", fake_writer)
+
+    assert result == export_report(ROWS, "csv")
+    assert writes == [("report.csv", export_report(ROWS, "csv"))]
+
+
+def test_export_report_unknown_format_does_not_write() -> None:
+    writes: list[tuple[str, str]] = []
+
+    def fake_writer(path: str, text: str) -> None:
+        writes.append((path, text))
+
+    try:
+        export_report(ROWS, "xml", "report.xml", fake_writer)
+    except ValueError as error:
+        assert str(error) == "unknown format: xml"
+    else:
+        raise AssertionError("expected ValueError")
+
+    assert writes == []
