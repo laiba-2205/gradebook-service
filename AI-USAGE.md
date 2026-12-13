@@ -25,3 +25,19 @@
 - Rejected changing the existing percentage formula or the HTTP response shape;
   the lab is limited to making the state dependency explicit.
 - Left `report.py` unchanged because the Lab 08 task explicitly excludes it.
+
+# Lab 09 - What AI did
+
+- Added `export.py` with CSV, JSON, and text formatters.
+- Added a formatter dispatch dictionary and dependency-injected file writer.
+- Added export tests covering format output, unknown formats, text output, and fake writers.
+- Documented the SOLID principles used in Tasks 2-5 in `NOTES.md`.
+- Created `Lab 09 Report.docx` and screenshot-style evidence in `Lab 09 Evidence/`.
+
+# Lab 09 - What I checked
+
+- Ran the export test file: 6 tests passed.
+- Ran the full pytest suite: 68 tests passed.
+- Ran `ruff check .`: all checks passed.
+- Ran `mypy export.py tests/test_export.py`: no issues found.
+- Created commits for each export task, merged `solid` into `main`, and pushed `main`.
