@@ -240,3 +240,18 @@ once by `pct()`. This lab preserves that existing calculation; any policy
 decision or behavior change should be handled separately.
 
 Repository: https://github.com/laiba-2205/gradebook-service
+
+## Lab 09 - SOLID Export Design
+
+| Task | SOLID principle | Use |
+|---|---|---|
+| Task 2 | Single Responsibility | `to_csv()` and `to_json()` own one output format, while `export_report()` coordinates export. |
+| Task 3 | Open/Closed | `FORMATTERS` dispatch lets existing format behavior stay closed from edit for the addition of more formats. |
+| Task 4 | Open/Closed | Adding `to_text()` and registering `"text"` adds behavior without changing `render()` or the old formatters. |
+| Task 5 | Dependency Inversion | `export_report()` depends on the injected `write(path, text)` function and receives the concrete `write_file` function as the default. |
+
+An abstract `Formatter` base class or one subclass per format was not created.
+Python's formatter callables already share the small `rows -> str` interface,
+so a dictionary and functions provide the required extension point without
+inheritance. `write_file` is also intentionally separate so tests can supply a
+small fake writer and perform no file operations.

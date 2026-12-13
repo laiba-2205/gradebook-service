@@ -1,6 +1,5 @@
 from export import export_report
 
-
 ROWS = [
     {"id": "S1", "name": "Ayesha", "pct": "84.0"},
     {"id": "S2", "name": "Bilal", "pct": "75"},
@@ -40,14 +39,15 @@ def test_text_export() -> None:
 
 def test_export_report_passes_csv_text_to_writer() -> None:
     writes: list[tuple[str, str]] = []
+    csv_text = "id,name,pct\r\nS1,Ayesha,84.0\r\nS2,Bilal,75\r\n"
 
     def fake_writer(path: str, text: str) -> None:
         writes.append((path, text))
 
     result = export_report(ROWS, "csv", "report.csv", fake_writer)
 
-    assert result == export_report(ROWS, "csv")
-    assert writes == [("report.csv", export_report(ROWS, "csv"))]
+    assert result == csv_text
+    assert writes == [("report.csv", csv_text)]
 
 
 def test_export_report_unknown_format_does_not_write() -> None:
