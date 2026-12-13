@@ -15,9 +15,18 @@ def to_json(rows: list[dict[str, object]]) -> str:
     return json.dumps(rows)
 
 
+FORMATTERS = {
+    "csv": to_csv,
+    "json": to_json,
+}
+
+
+def render(rows: list[dict[str, object]], fmt: str) -> str:
+    formatter = FORMATTERS.get(fmt)
+    if formatter is None:
+        raise ValueError(f"unknown format: {fmt}")
+    return formatter(rows)
+
+
 def export_report(rows: list[dict[str, object]], fmt: str = "csv") -> str:
-    if fmt == "csv":
-        return to_csv(rows)
-    if fmt == "json":
-        return to_json(rows)
-    raise ValueError(f"unknown format: {fmt}")
+    return render(rows, fmt)
