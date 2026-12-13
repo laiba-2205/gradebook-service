@@ -29,3 +29,10 @@ def test_export_report_unknown_format() -> None:
         assert str(error) == "unknown format: xml"
     else:
         raise AssertionError("expected ValueError")
+
+
+def test_text_export() -> None:
+    assert export_report(ROWS, "text") == (
+        "S1 Ayesha 84.0\n"
+        "S2 Bilal 75\n"
+    )

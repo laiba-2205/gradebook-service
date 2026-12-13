@@ -15,9 +15,17 @@ def to_json(rows: list[dict[str, object]]) -> str:
     return json.dumps(rows)
 
 
+def to_text(rows: list[dict[str, object]]) -> str:
+    return "".join(
+        f"{row['id']} {row['name']} {row['pct']}\n"
+        for row in rows
+    )
+
+
 FORMATTERS = {
     "csv": to_csv,
     "json": to_json,
+    "text": to_text,
 }
 
 
