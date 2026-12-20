@@ -41,3 +41,20 @@
 - Ran `ruff check .`: all checks passed.
 - Ran `mypy export.py tests/test_export.py`: no issues found.
 - Created commits for each export task, merged `solid` into `main`, and pushed `main`.
+
+# Lab 10 - What AI generated
+
+- Created the Lab 10 files (`result.py`, `tests/test_result.py`, `tests/test_attendance.py`, `ranking.py`, `tests/test_ranking.py`, `REVIEW.md`) using the manual's helper code where given.
+- Ran the Lab 10 Git workflows (`small-commits`, `docs` conflict, `bonus` rebase, `history` bisect, `review` branch fixes), captured command outputs, and drafted the Lab 10 report.
+
+# Lab 10 - What I checked
+
+- Checked each task against the Lab 10 manual and asked to keep earlier unstaged files untouched.
+- Ran `pytest` before each commit, plus `ruff check .` and `mypy result.py attendance.py ranking.py tests` at the end.
+- Reviewed the commit graph before and after rebase, the `git bisect` result, and the three code review bugs in `ranking.py`.
+
+# Lab 10 - What I rejected and why
+
+- Rejected committing `make_history.py` because the manual says to delete it after merging `history`.
+- Rejected rebasing pushed commits; only the local `bonus` branch was rebased onto `main`.
+- Rejected using `git add -A` so unrelated Lab 08/09 working-tree deletions and `tests/test_report.py` stayed unstaged.
