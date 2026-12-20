@@ -257,3 +257,9 @@ inheritance. `write_file` is also intentionally separate so tests can supply a
 small fake writer and perform no file operations.
 
 # Lab 10 notes
+
+## Task 4: First bad commit
+
+`f14b820a5e67681f7c52c0cce98dc07145f8c753` — `Tidy can_sit_exam`
+
+It changed `percent >= MINIMUM` to `percent > MINIMUM`, which made `can_sit_exam(75)` return `False`.
