@@ -255,3 +255,5 @@ Python's formatter callables already share the small `rows -> str` interface,
 so a dictionary and functions provide the required extension point without
 inheritance. `write_file` is also intentionally separate so tests can supply a
 small fake writer and perform no file operations.
+
+# Lab 10 notes
