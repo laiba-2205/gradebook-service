@@ -1,12 +1,8 @@
 def top_student(marks: dict[str, float]) -> str:
     """Return the name of the student with the highest percentage."""
-    best = ""
-    highest = 0.0
-    for name, percentage in marks.items():
-        if percentage > highest:
-            best = name
-            highest = percentage
-    return best
+    if not marks:
+        raise ValueError("marks must not be empty")
+    return max(marks, key=lambda name: marks[name])
 
 
 def class_average(marks: dict[str, float]) -> float:

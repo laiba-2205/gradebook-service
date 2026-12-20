@@ -1,3 +1,5 @@
+import pytest
+
 from ranking import class_average, honour_list, top_student
 
 
@@ -6,3 +8,12 @@ def test_normal_class() -> None:
     assert top_student(marks) == "Ayesha"
     assert class_average(marks) == 62.0
     assert honour_list("Ayesha") == ["Ayesha"]
+
+
+def test_top_student_zero_mark() -> None:
+    assert top_student({"Ayesha": 0.0}) == "Ayesha"
+
+
+def test_top_student_empty_raises_value_error() -> None:
+    with pytest.raises(ValueError):
+        top_student({})
