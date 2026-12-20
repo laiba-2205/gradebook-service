@@ -1,4 +1,4 @@
-from result import letter, passed
+from result import add_bonus, letter, passed
 
 
 def test_letters() -> None:
@@ -19,3 +19,9 @@ def test_passed() -> None:
     assert passed(50) is True
     assert passed(85) is True
     assert passed(49.9) is False
+
+
+def test_add_bonus() -> None:
+    assert add_bonus(70, 5) == 75
+    assert add_bonus(96, 10) == 100
+    assert add_bonus(100, 3) == 100
