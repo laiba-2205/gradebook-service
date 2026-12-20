@@ -17,3 +17,8 @@ def test_top_student_zero_mark() -> None:
 def test_top_student_empty_raises_value_error() -> None:
     with pytest.raises(ValueError):
         top_student({})
+
+
+def test_class_average_empty_raises_value_error() -> None:
+    with pytest.raises(ValueError):
+        class_average({})

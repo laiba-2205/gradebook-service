@@ -7,10 +7,9 @@ def top_student(marks: dict[str, float]) -> str:
 
 def class_average(marks: dict[str, float]) -> float:
     """Return the average percentage of the class."""
-    total = 0.0
-    for percentage in marks.values():
-        total += percentage
-    return total / len(marks)
+    if not marks:
+        raise ValueError("marks must not be empty")
+    return sum(marks.values()) / len(marks)
 
 
 def honour_list(name: str, names: list[str] = []) -> list[str]:
