@@ -263,3 +263,14 @@ small fake writer and perform no file operations.
 `f14b820a5e67681f7c52c0cce98dc07145f8c753` — `Tidy can_sit_exam`
 
 It changed `percent >= MINIMUM` to `percent > MINIMUM`, which made `can_sit_exam(75)` return `False`.
+
+## Task 6: Questions
+
+- **(a) How is merge different from rebase?**
+  A merge keeps both branches as they happened and adds a merge commit to join them together. A rebase moves your branch's commits onto the latest commit of `main`, so the history looks like one straight line.
+
+- **(b) Why must you not rebase pushed commits?**
+  Rebasing rewrites commits and gives them new hashes. If someone else already pulled the old commits, your rewritten history will conflict with theirs and cause duplicate commits or messy merges.
+
+- **(c) Why did the given test of `ranking.py` pass although the code had problems?**
+  `test_normal_class()` only tried the easy case: two students with positive marks (`84.0` and `40.0`) and a single call to `honour_list("Ayesha")`. It never tested a `0` top score, an empty dictionary, or calling `honour_list` a second time without passing a list.
